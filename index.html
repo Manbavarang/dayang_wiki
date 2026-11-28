@@ -178,7 +178,7 @@
     header {
       background-color: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
-      padding: 14px 24px 14px 76px; /* 왼쪽 햄버거 버튼과 겹치지 않게 여백 확보 */
+      padding: 14px 24px 14px 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -303,11 +303,14 @@
       transform: translateY(-1px);
     }
 
-    /* 문서 상세 페이지 */
+    /* 문서 상세 페이지: 본문(좌) + 같은 카테고리 위젯(우) 2단 배치 */ /* 문서 상세 페이지: 본문은 기존처럼 화면 중앙 고정 */
     .doc-container {
-      max-width: 820px;
+      max-width: 1020px;
       margin: 30px auto;
       padding: 0 20px;
+    }
+    .doc-main {
+      width: 100%;
     }
     .doc-card {
       background: var(--card-bg);
@@ -316,6 +319,64 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.04);
       margin-bottom: 20px;
     }
+
+    /* 오른쪽 작은 박스: 같은 카테고리의 다른 항목들 */ /* 오른쪽 작은 박스: 본문을 밀지 않고 우측 여백에 고정 */
+   .doc-sidebar {
+      position: fixed;
+      top: 90px;
+      right: max(20px, calc((100% - 20px) / 2 - 245px));
+      width: 220px;
+      z-index: 90;
+    }
+    .related-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    .related-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .related-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .related-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 10px;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .related-link:hover {
+      background: var(--tag-bg);
+      text-decoration: underline;
+    }
+    .related-empty {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    /* 화면 폭이 좁아 본문과 겹칠 수 있을 때는 본문 아래로 자연스럽게 배치 */
+    @media (max-width: 1340px) {
+      .doc-sidebar {
+        position: static;
+        width: 100%;
+        margin-top: 16px;
+      }
+    }
+
     .doc-category {
       display: inline-block;
       background: var(--tag-bg);
@@ -570,13 +631,13 @@
     const dictionaryData = {
 
       "이준영": {
-        keywords: ["준영", "성결대"],
+        keywords: ["준영", "성결대", "알파"],
         category: "인물",
         // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
         summary: "아이언알파",
         info: [
           { label: "출생", value: "2004년 6월 12일" },
-          { label: "학교", value: "성결대학교 사회복지학과(재학중)" },
+          { label: "학적", value: "성결대학교 사회복지학과(재학중)" },
           { label: "MBTI", value: "ISFJ" },
         ],
         sections: [
@@ -593,25 +654,130 @@
             `
           },
           {
-            title: "논란",
+            title: "논란 및 사건사고",
             content: `<p>-"나는 하음님을 좋아한다, 이상형이다"</p>
                       <p>-다양위키의 논란 파트를 지워달라고 함</p>`
           }
         ]
       },
 
-      "유주원": {
-        keywords: ["공군", "주원", "병장", "19비", "ㅇ", "유주"],
+      "조원희": {
+        keywords: ["남서울대", "헬창"],
         category: "인물",
-        summary: "나는 유주원이다.",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "닉네임 없음",
         info: [
-          { label: "출생", value: "2002년 7월 20일" },
-          { label: "병역", value: "대한민국 공군 854기, 제 19 전투비행단" }
+          { label: "출생", value: "2002년 9월 21일" },
+          { label: "학적", value: "남서울대학교 빅데이터경영공학과(재학중)" },
+          { label: "MBTI", value: "????" },
         ],
         sections: [
           {
-            title: "사건사고",
-            content: `<p>여기에 본문 내용을 자유롭게 작성하세요.</p>`
+            title: "소개",
+            content: `<p>자기소개를 써주세요</p>`
+          },
+          {
+            title: "여담",
+            content: `
+              <p>-</p>
+              <p>-</p>
+              <p>-</p>
+            `
+          },
+          {
+            title: "논란 및 사건사고",
+            content: `<p>-</p>`
+          }
+        ]
+      },
+
+      "민경민": {
+        keywords: ["공군", "별보러가자"],
+        category: "인물",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "알고보니선생",
+        info: [
+          { label: "출생", value: "2004년 11월 24일" },
+          { label: "학적", value: "한국공학대학교 기계공학과(재학중)" },
+          { label: "병역사항", value: "대한민국공군 제 19전투비행단 병장 만기전역" },
+          { label: "MBTI", value: "INFJ" },
+        ],
+        sections: [
+          {
+            title: "소개",
+            content: `<p>안녕하세요 저는 멋진 사람 입니다.</p>`
+          },
+          {
+            title: "여담",
+            content: `
+              <p>-이 위키를 쓰고있다.</p>
+              <p>-준영이와 함께 알파 서버를 운영하고있다.</p>
+              <p>-</p>
+            `
+          },
+          {
+            title: "논란 및 사건사고",
+            content: `<p>-</p>`
+          }
+        ]
+      },
+
+      "유주원": {
+        keywords: ["공군", "이터널리턴"],
+        category: "인물",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "아무로레이",
+        info: [
+          { label: "출생", value: "2002년 7월 22일" },
+          { label: "병역사항", value: "대한민국공군 제 19전투비행단 병장 만기전역" },
+          { label: "MBTI", value: "????" },
+        ],
+        sections: [
+          {
+            title: "소개",
+            content: `<p>나는 유주원이다.</p>`
+          },
+          {
+            title: "여담",
+            content: `
+              <p>-엄청나게 건담을 좋아한다. 초등학생때부터 건담을 좋아했다고 한다.</p>
+              <p>-가장 좋아하는 게임은 이터널 리턴이다. 모스트 실험체는 현우</p>
+              <p>-한능검 1급을 보유중이며 한국사를 매우 잘한다. 유명한 강사인 최태성과 맞먹을 정도이다.</p>
+            `
+          },
+          {
+            title: "논란 및 사건사고",
+            content: `<p>-</p>`
+          }
+        ]
+      },
+
+      "프리렌": {
+        keywords: ["엘프", "장송"],
+        category: "인물",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "장송의 프리렌",
+        info: [
+          { label: "출생", value: "???" },
+          { label: "ㅁㄴㅇ", value: "ㅁㄴㅇ" },
+          { label: "MBTI", value: "????" },
+        ],
+        sections: [
+          {
+            title: "소개",
+            content: `<p>애니메이션 장송의 프리렌의 주인공 프리렌</p>`
+          },
+          {
+            title: "여담",
+            content: `
+              <p>-ㅁㄴㅇ</p>
+              <p>-ㅁㄴㅇ</p>
+              <p>-ㅁㄴㅇ</p>
+            `
+          },
+          {
+            title: "논란 및 사건사고",
+            content: `<p>-</p>`
           }
         ]
       },
@@ -665,7 +831,104 @@
             `
           }
         ]
-      }
+      },
+
+      "증바람": {
+        keywords: ["롤", "증강"],
+        category: "게임",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "무작위 총력전 아수라장",
+        info: [
+          { label: "하이라이트 갯수", value: "160개(13.0GB)" }
+        ],
+        sections: [
+          {
+            title: "소개",
+            content: `<p>지극히 우리끼리의 증바람을 다룬 위키이다<p>`
+          },
+          {
+            title: "증바람 티어",
+            content: `
+              <p>-의논해보장</p>
+              <p>-</p>
+              <p>-</p>
+            `
+          },
+          {
+            title: "증바람 모스트",
+            content: `<p>경민이- 비에고, 텟카이 스카너, 물리치료 요네, 지건 아트록스 등</p>
+                      <p>알파- 준레이브즈, 준삐, 준르키, 준시안 등</p>`
+          }
+        ]
+      },
+
+      "알파 제국": {
+        keywords: ["마인크래프트", "국가", "알파"],
+        category: "알파서버",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "무작위 총력전 아수라장",
+        info: [
+          { label: "건국이념", value: "싸워라 아니면 죽음 뿐이리." },
+          { label: "지도자", value: "국가사령관 이준영" },
+          { label: "인구수", value: "1206명" },
+          { label: "토지 면적", value: "약 3,000,000 m^2(907,500평)" },
+          { label: "국고", value: "3000억" },
+          { label: "행정구역", value: "2개시 3개리" },
+        ],
+        sections: [
+          {
+            title: "소개",
+            content: `<p>마인크래프트 알파 서버의 강대국 알파 제국<p>`
+          },
+          {
+            title: "하위 행정구역",
+            content: `
+              <p>-(수도)알파 시티</p>
+              <p>-동명 시티</p>
+              <p>-하연 마을</p>
+              <p>-샘골교회</p>
+              <p>-원희 마을</p>
+            `
+          },
+          {
+            title: "증바람 모스트",
+            content: `<p>경민이- 비에고, 텟카이 스카너, 물리치료 요네, 지건 아트록스 등</p>
+                      <p>알파- 준레이브즈, 준삐, 준르키, 준시안 등</p>`
+          }
+        ]
+      },
+
+      "백룸(알파서버)": {
+        keywords: ["마인크래프트", "백룸", "알파", "공포"],
+        category: "알파서버",
+        // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
+        summary: "BACKROOMS",
+        info: [
+          { label: "출현일", value: "2026년 8월 20일" },
+          { label: "발견된 레벨", value: "2개" },
+          { label: "신원불명", value: "12명" },
+        ],
+        sections: [
+          {
+            title: "소개",
+            content: `<p>알파 서버의 백룸을 다루는 문서<p>`
+          },
+          {
+            title: "레벨 1",
+            content: `
+              <p>보통의 백룸들과 같이 가정집 주택의 노란 벽지와 바닥을 띈 레벨이다. 엔티티는 한 개체가 존재한다. 검은 형상을 한 엔티티며 공격성이 강하다. 
+                연구된 바로는 속도2 힘2 를 가지고 있다. 이 레벨 연구로 진입한 연구원 3명, 호위병 4명이 실종 처리되었다.</p>
+              <p>아직까지 레벨 1에서의 탈출구는 발견되지 않았다.</p>
+              <p>쿵 쿵 소리가 나면 근처에 엔티티가 존재하는 것이다. 마주할 시 괴성과 함께 공격한다.</p>
+            `
+          },
+          {
+            title: "레벨 2",
+            content: `<p>수영장 형태를 띄고 있으며 발견된 지 얼마 되지 않아 연구중에 있다.</p>
+                      <p>아직 엔티티 보고는 없으나 어디선가 괴성이 들려온다.</p>`
+          }
+        ]
+      },
 
     };
     /* ========================================================================= */
@@ -725,13 +988,19 @@
     function goHome() {
       topHeader.style.display = 'none';
       const allTitles = Object.keys(dictionaryData);
-      const tagsHtml = allTitles.map(title =>
+
+      // 배열을 무작위로 섞은 뒤 최대 5개만 선택
+      const randomFiveTitles = [...allTitles]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      const tagsHtml = randomFiveTitles.map(title =>
         `<span class="tag-pill" onclick="openDoc('${title}')"># ${title}</span>`
       ).join('');
 
       app.innerHTML = `
         <div class="home-view">
-          <div class="home-title">☁️다양위키</div>
+          <div class="home-title">☁️ 다양위키</div>
           <p class="home-subtitle">궁금한 키워드를 검색하거나 왼쪽 상단 메뉴에서 전체 목록을 확인하세요</p>
 
           <div class="main-search-box">
@@ -768,12 +1037,7 @@
         return inTitle || inCategory || inSummary || inKeywords;
       });
 
-      if (matchedDocs.length === 1) {
-        renderSingleDoc(matchedDocs[0][0], matchedDocs[0][1]);
-        return;
-      }
-
-      if (matchedDocs.length > 1) {
+      if (matchedDocs.length > 0) {
         const listHtml = matchedDocs.map(([title, doc]) => `
           <div class="result-item" onclick="renderSingleDoc('${title}', dictionaryData['${title}'])">
             <span class="doc-category" style="margin-bottom: 6px;">${doc.category}</span>
@@ -784,10 +1048,12 @@
 
         app.innerHTML = `
           <div class="doc-container">
-            <div class="doc-card">
-              <h2 style="font-size: 1.4rem; margin-bottom: 6px;">'${query}' 관련 문서 (${matchedDocs.length}건)</h2>
-              <p style="color: var(--text-sub); font-size: 0.95rem;">읽고 싶은 문서를 선택하세요.</p>
-              ${listHtml}
+            <div class="doc-main">
+              <div class="doc-card">
+                <h2 style="font-size: 1.4rem; margin-bottom: 6px;">'${query}' 관련 문서 (${matchedDocs.length}건)</h2>
+                <p style="color: var(--text-sub); font-size: 0.95rem;">읽고 싶은 문서를 선택하세요.</p>
+                ${listHtml}
+              </div>
             </div>
           </div>
         `;
@@ -796,10 +1062,12 @@
 
       app.innerHTML = `
         <div class="doc-container">
-          <div class="doc-card empty-box">
-            <h2>😢 '${query}'에 대한 문서가 없어요</h2>
-            <p style="color: var(--text-sub); margin-top: 8px;">오타가 있는지 확인하거나 다른 검색어를 입력해 보세요.</p>
-            <button class="back-btn" onclick="goHome()">홈으로 돌아가기</button>
+          <div class="doc-main">
+            <div class="doc-card empty-box">
+              <h2>😢 '${query}'에 대한 문서가 없어요</h2>
+              <p style="color: var(--text-sub); margin-top: 8px;">오타가 있는지 확인하거나 다른 검색어를 입력해 보세요.</p>
+              <button class="back-btn" onclick="goHome()">홈으로 돌아가기</button>
+            </div>
           </div>
         </div>
       `;
@@ -839,17 +1107,36 @@
            </div>`
         : `<h1 class="doc-title">${title}</h1>`;
 
+      // 같은 카테고리의 다른 항목 최대 5개 추출 (현재 문서 제외)
+      const sameCategoryDocs = Object.keys(dictionaryData)
+        .filter(otherTitle => otherTitle !== title && dictionaryData[otherTitle].category === doc.category)
+        .slice(0, 5);
+
+      const relatedItemsHtml = sameCategoryDocs.length > 0
+        ? `<ul class="related-list">${sameCategoryDocs.map(otherTitle =>
+            `<li><a class="related-link" onclick="openDoc('${otherTitle}')">• ${otherTitle}</a></li>`
+          ).join('')}</ul>`
+        : `<p class="related-empty">같은 카테고리의 다른 항목이 아직 없어요.</p>`;
+
       app.innerHTML = `
         <div class="doc-container">
-          <div class="doc-card">
-            <span class="doc-category">${doc.category}</span>
-            ${titleHtml}
-            <p class="doc-summary">${doc.summary}</p>
-            ${keywordsHtml}
-            ${infoHtml}
-            <div class="toc-box">${tocHtml}</div>
-            ${sectionsHtml}
+          <div class="doc-main">
+            <div class="doc-card">
+              <span class="doc-category">${doc.category}</span>
+              ${titleHtml}
+              <p class="doc-summary">${doc.summary}</p>
+              ${keywordsHtml}
+              ${infoHtml}
+              <div class="toc-box">${tocHtml}</div>
+              ${sectionsHtml}
+            </div>
           </div>
+          <aside class="doc-sidebar">
+            <div class="related-card">
+              <div class="related-title">같은 카테고리의 다른 항목들</div>
+              ${relatedItemsHtml}
+            </div>
+          </aside>
         </div>
       `;
     }
