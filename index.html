@@ -163,6 +163,7 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.04);
       margin-bottom: 20px;
     }
+    
     .doc-category {
       display: inline-block;
       background: var(--tag-bg);
@@ -185,6 +186,25 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border-light);
     }
+    /* 제목과 프로필 사진 가로 정렬 */
+    .doc-header-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .doc-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;      /* 동그란 원형 (둥근 사각형은 18px로 변경) */
+      object-fit: cover;       /* 사진 비율이 찌그러지지 않게 꽉 채움 */
+      border: 2px solid var(--border-light);
+      flex-shrink: 0;
+    }
+    .doc-header-row .doc-title {
+      margin-bottom: 0;
+    }
+    
 
     /* 연관 검색어 뱃지 영역 */
     .keyword-list {
@@ -435,6 +455,7 @@
       "이준영": {
         keywords: ["준영", "성결대"],
         category: "인물",
+        image: "junyoung.jpg"
         summary: "매일의 꾸준한 루틴으로 내면의 단단함을 기르며, 흔들리는 상황 속에서도 자기만의 리듬과 페이스를 지켜가는 사람입니다(본인피셜)",
         info: [
           { label: "항목 1", value: "내용 1" },
@@ -532,7 +553,7 @@
       if (matchedDocs.length > 1) {
         const listHtml = matchedDocs.map(([title, doc]) => `
           <div class="result-item" onclick="renderSingleDoc('${title}', dictionaryData['${title}'])">
-            <span class="doc-category" style="margin-bottom: 6px;">${doc.category}</span>
+            <span class="doc-category" ="margin-bottom: 6px;">${doc.category}</span>
             <div class="result-item-title">${title}</div>
             <div class="result-item-summary">${doc.summary}</div>
           </div>
@@ -541,8 +562,8 @@
         app.innerHTML = `
           <div class="doc-container">
             <div class="doc-card">
-              <h2 style="font-size: 1.4rem; margin-bottom: 6px;">'${query}' 관련 문서 (${matchedDocs.length}건)</h2>
-              <p style="color: var(--text-sub); font-size: 0.95rem;">읽고 싶은 문서를 선택하세요.</p>
+              <h2 ="font-size: 1.4rem; margin-bottom: 6px;">'${query}' 관련 문서 (${matchedDocs.length}건)</h2>
+              <p ="color: var(--text-sub); font-size: 0.95rem;">읽고 싶은 문서를 선택하세요.</p>
               ${listHtml}
             </div>
           </div>
@@ -555,7 +576,7 @@
         <div class="doc-container">
           <div class="doc-card empty-box">
             <h2>😢 '${query}'에 대한 문서가 없어요</h2>
-            <p style="color: var(--text-sub); margin-top: 8px;">오타가 있는지 확인하거나 다른 검색어를 입력해 보세요.</p>
+            <p ="color: var(--text-sub); margin-top: 8px;">오타가 있는지 확인하거나 다른 검색어를 입력해 보세요.</p>
             <button class="back-btn" onclick="goHome()">홈으로 돌아가기</button>
           </div>
         </div>
