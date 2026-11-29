@@ -1250,9 +1250,10 @@
         ? `<div class="doc-photo-box"><img src="${doc.image}" alt="${title}"></div>`
         : '';
 
-      // 같은 카테고리의 다른 항목 최대 5개 추출 (현재 문서 제외)
+      // 같은 카테고리의 다른 항목 중 랜덤으로 최대 5개 추출 (현재 문서 제외)
       const sameCategoryDocs = Object.keys(dictionaryData)
         .filter(otherTitle => otherTitle !== title && dictionaryData[otherTitle].category === doc.category)
+        .sort(() => Math.random() - 0.5)
         .slice(0, 5);
 
       const relatedItemsHtml = sameCategoryDocs.length > 0
