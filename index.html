@@ -417,6 +417,56 @@
       border-bottom: 1px solid var(--border-light);
     }
 
+    /* 문서 상단: 왼쪽(제목·요약·태그) + 오른쪽(빨간 원 위치 사진) */
+    .doc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .doc-top-left {
+      flex: 1;
+      min-width: 0;
+    }
+    .doc-top-left .doc-summary {
+      margin-bottom: 14px;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .doc-top-left .keyword-list {
+      margin-bottom: 0;
+    }
+    .doc-photo-box {
+      width: 170px;
+      height: 170px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--bg-color);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+    .doc-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 680px) {
+      .doc-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      .doc-photo-box {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
     .keyword-list {
       display: flex;
       flex-wrap: wrap;
@@ -633,6 +683,7 @@
       "이준영": {
         keywords: ["준영", "성결대", "알파"],
         category: "인물",
+        image: "images/junyoung.png",
         // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
         summary: "아이언알파",
         info: [
@@ -752,7 +803,7 @@
       },
 
       "유주원": {
-        keywords: ["공군", "이터널리턴"],
+        keywords: ["공군", "이터널리턴", "건담"],
         category: "인물",
         // image: "junyoung.jpg", // 사진 파일이 있으면 주석(//)을 지우고 파일명을 적으세요
         summary: "아무로레이",
@@ -1134,7 +1185,7 @@
       `;
     }
 
-    function renderSingleDoc(title, doc) {
+ function renderSingleDoc(title, doc) {
       let infoHtml = '';
       if (doc.info && doc.info.length > 0) {
         const items = doc.info.map(i => `
@@ -1161,17 +1212,14 @@
         </div>
       `).join('');
 
-      const titleHtml = doc.image
-        ? `<div class="doc-header-row">
-             <h1 class="doc-title">${title}</h1>
-             <img class="doc-avatar" src="${doc.image}" alt="${title}">
-           </div>`
-        : `<h1 class="doc-title">${title}</h1>`;
+      const photoHtml = doc.image
+        ? `<div class="doc-photo-box"><img src="${doc.image}" alt="${title}"></div>`
+        : '';
 
       // 같은 카테고리의 다른 항목 최대 5개 추출 (현재 문서 제외)
       const sameCategoryDocs = Object.keys(dictionaryData)
         .filter(otherTitle => otherTitle !== title && dictionaryData[otherTitle].category === doc.category)
-        .slice(0, 4);
+        .slice(0, 5);
 
       const relatedItemsHtml = sameCategoryDocs.length > 0
         ? `<ul class="related-list">${sameCategoryDocs.map(otherTitle =>
@@ -1183,10 +1231,15 @@
         <div class="doc-container">
           <div class="doc-main">
             <div class="doc-card">
-              <span class="doc-category">${doc.category}</span>
-              ${titleHtml}
-              <p class="doc-summary">${doc.summary}</p>
-              ${keywordsHtml}
+              <div class="doc-top-row">
+                <div class="doc-top-left">
+                  <span class="doc-category">${doc.category}</span>
+                  <h1 class="doc-title">${title}</h1>
+                  <p class="doc-summary">${doc.summary}</p>
+                  ${keywordsHtml}
+                </div>
+                ${photoHtml}
+              </div>
               ${infoHtml}
               <div class="toc-box">${tocHtml}</div>
               ${sectionsHtml}
