@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>예찬위키</title>
+  <title>알파위키</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
@@ -670,7 +670,7 @@
 
   <!-- 상단 헤더 (문서 페이지 진입 시 표시) -->
   <header id="top-header" style="display: none;">
-    <div class="logo" onclick="goHome()">☁️ 예찬위키</div>
+    <div class="logo" onclick="goHome()">☁️ 알파위키</div>
     <div class="header-search">
       <input type="text" id="headerSearchInput" placeholder="다른 단어 검색..." onkeyup="if(event.key==='Enter') searchFromHeader()">
       <button onclick="searchFromHeader()">검색</button>
@@ -893,8 +893,48 @@
         ]
       },
 
+      "김예찬": {
+        keywords: ["기계공학과", "대학생", "윤지용"],
+        category: "인물",
+
+        summary: "닉네임 없음",
+        info: [
+          { label: "출생", value: "2004년 ?월 ?일" },
+          { label: "학적", value: "한국공학대학교 기계공학과(재학중)" },
+          { label: "병역사항", value: "대한민국육군 병장 만기전역" },
+          { label: "MBTI", value: "????" },
+        ],
+        sections: [
+          {
+            title: "자기소개",
+            content: `<p>를 해주세요</p>`
+          },
+          {
+            title: "캐드 때 한 게임 목록",
+            content: `
+              <p>-Tree hates you</p>
+              <p>-Djmax Respect V</p>
+              <p>-철권 8</p>
+              <p>-지금은 무슨 돈벌고 섬키우는 타이쿤 하고있다.</p>
+            `
+          },
+          {
+            title: "여담",
+            content: `
+              <p>-신창섭 노래를 많이 듣는다.</p>
+              <p>-대체로 뽕짝한 노래를 많이 듣는 듯 하다. (리믹스 등)</p>
+              <p>-</p>
+            `
+          },
+          {
+            title: "논란 및 사건사고",
+            content: `<p>-</p>`
+          }
+        ]
+      },
+
       "윤지용": {
-        keywords: ["기계공학과", "대학생", ""],
+        keywords: ["기계공학과", "대학생", "김예찬"],
         category: "인물",
 
         summary: "닉네임 없음",
@@ -1437,7 +1477,7 @@
 
       app.innerHTML = `
         <div class="home-view">
-          <div class="home-title">☁️ 예찬위키</div>
+          <div class="home-title">☁️ 알파위키</div>
           <p class="home-subtitle">궁금한 키워드를 검색하거나 왼쪽 상단 메뉴에서 전체 목록을 확인하세요</p>
 
           <div class="main-search-box">
