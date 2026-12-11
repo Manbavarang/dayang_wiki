@@ -628,6 +628,49 @@
       .home-title { font-size: 1.9rem; }
       .header-search input { width: 120px; }
     }
+    /* 영상 게시판 스타일 */
+    .board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .board-post {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px;
+      background: var(--bg-color);
+    }
+    .board-post-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .board-post-meta {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    .board-post-desc {
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+    .video-box {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
   </style>
 </head>
 <body>
@@ -655,6 +698,12 @@
       </div>
       <div class="category-tree" id="categoryTree">
         <!-- 자바스크립트가 dictionaryData를 읽어 카테고리별로 자동 생성합니다 -->
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <div class="menu-group-header" onclick="openVideoBoard()">
+        <span>🎬 응애영상</span>
       </div>
     </div>
 
@@ -1120,7 +1169,7 @@
               <p>-드립을 매우매우 잘 치신다. 확신의 교수 입담 원탑.</p>
               <p>-수업 도중 학생이 늦을 기미가 보이거나 누군가 볼일때문에 자리를 비우면 문을 봉쇄하신다.</p>
               <p>-앞자리의 학생과 티키타카를 자주 하신다.</p>
-              <p>-</p>
+              <p>-시험 준비로 라식(라섹) 및 성인용 기저귀 착용을 당부하셨다.</p>
             `
           },
           {
@@ -1850,6 +1899,52 @@
     // 초기 실행: 카테고리 메뉴 생성 후 홈 화면 띄우기
     buildCategoryMenu();
     goHome();
+
+    const videoPosts = [
+      {
+        title: "하하하하",
+        date: "2026-12-11",
+        desc: "영상에 대한 간단한 설명이나 코멘트를 적어보세요.",
+        youtubeId: "BislKXoV6C4"
+      },
+      {
+        title: "두 번째 편집 영상 제목",
+        date: "2026-12-11",
+        desc: "또 다른 영상 게시글입니다.",
+        youtubeId: "유튜브_영상_ID"
+      }
+    ];
+
+    function openVideoBoard() {
+      toggleSidebar();
+      topHeader.style.display = 'flex';
+      window.scrollTo(0, 0);
+
+      const postsHtml = videoPosts.map((post, idx) => `
+        <article class="board-post">
+          <div class="board-post-title">#${videoPosts.length - idx} ${post.title}</div>
+          <div class="board-post-meta">작성일: ${post.date}</div>
+          <p class="board-post-desc">${post.desc}</p>
+          <div class="video-box">
+            <iframe src="https://www.youtube.com/embed/${post.youtubeId}" allowfullscreen></iframe>
+          </div>
+        </article>
+      `).join('');
+
+      app.innerHTML = `
+        <div class="doc-container">
+          <div class="doc-main">
+            <div class="doc-card">
+              <span class="doc-category">게시판</span>
+              <h1 class="doc-title" style="margin-bottom: 8px;">🎬 영상 게시판</h1>
+              <p class="doc-summary">편집한 게임 영상들을 게시글 형태로 모아보는 공간입니다.</p>
+              <div class="board-list">${postsHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
   </script>
 </body>
 </html>
