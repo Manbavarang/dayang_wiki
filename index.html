@@ -628,33 +628,78 @@
       .home-title { font-size: 1.9rem; }
       .header-search input { width: 120px; }
     }
-    /* 영상 게시판 스타일 */
+        /* 한 줄짜리 영상 게시글 리스트 */
     .board-list {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 12px;
       margin-top: 16px;
     }
-    .board-post {
+    .board-row {
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 16px;
       background: var(--bg-color);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .board-row:hover {
+      border-color: var(--primary);
+    }
+    .board-row-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+    .board-thumb {
+      width: 132px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #000;
+      border: 1px solid var(--border-light);
+    }
+    .board-row-info {
+      flex: 1;
+      min-width: 0;
     }
     .board-post-title {
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      margin-bottom: 6px;
       color: var(--text-main);
+      margin-bottom: 4px;
     }
     .board-post-meta {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-sub);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
     .board-post-desc {
-      margin-bottom: 14px;
-      font-size: 0.96rem;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .board-toggle-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--tag-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* 클릭했을 때 펼쳐지는 영상 영역 */
+    .board-player-panel {
+      display: none;
+      padding: 0 16px 16px 16px;
+    }
+    .board-row.open .board-player-panel {
+      display: block;
     }
     .video-box {
       position: relative;
@@ -671,6 +716,16 @@
       height: 100%;
       border: 0;
     }
+
+    @media (max-width: 600px) {
+      .board-thumb {
+        width: 104px;
+      }
+      .board-toggle-badge {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1920,16 +1975,24 @@
       topHeader.style.display = 'flex';
       window.scrollTo(0, 0);
 
-      const postsHtml = videoPosts.map((post, idx) => `
-        <article class="board-post">
-          <div class="board-post-title">#${videoPosts.length - idx} ${post.title}</div>
-          <div class="board-post-meta">작성일: ${post.date}</div>
-          <p class="board-post-desc">${post.desc}</p>
-          <div class="video-box">
-            <iframe src="https://www.youtube.com/embed/${post.youtubeId}" allowfullscreen></iframe>
-          </div>
-        </article>
-      `).join('');
+      const postsHtml = videoPosts.map((post, idx) => {
+        const postNum = videoPosts.length - idx;
+        const thumbUrl = `https://img.youtube.com/vi/${post.youtubeId}/hqdefault.jpg`;
+        return `
+          <article class="board-row" id="board-row-${idx}">
+            <div class="board-row-main" onclick="toggleBoardPost(${idx}, '${post.youtubeId}')">
+              <img class="board-thumb" src="${thumbUrl}" alt="${post.title}">
+              <div class="board-row-info">
+                <div class="board-post-title">#${postNum} ${post.title}</div>
+                <div class="board-post-meta">${post.date}</div>
+                <p class="board-post-desc">${post.desc}</p>
+              </div>
+              <span class="board-toggle-badge" id="board-badge-${idx}">▶ 보기</span>
+            </div>
+            <div class="board-player-panel" id="board-panel-${idx}"></div>
+          </article>
+        `;
+      }).join('');
 
       app.innerHTML = `
         <div class="doc-container">
@@ -1937,12 +2000,33 @@
             <div class="doc-card">
               <span class="doc-category">게시판</span>
               <h1 class="doc-title" style="margin-bottom: 8px;">🎬 영상 게시판</h1>
-              <p class="doc-summary">편집한 게임 영상들을 게시글 형태로 모아보는 공간입니다.</p>
+              <p class="doc-summary">한 줄씩 목록으로 보고, 누르면 바로 영상이 펼쳐집니다.</p>
               <div class="board-list">${postsHtml}</div>
             </div>
           </div>
         </div>
       `;
+    }
+
+    function toggleBoardPost(idx, youtubeId) {
+      const row = document.getElementById(`board-row-${idx}`);
+      const panel = document.getElementById(`board-panel-${idx}`);
+      const badge = document.getElementById(`board-badge-${idx}`);
+      const isOpen = row.classList.contains('open');
+
+      if (isOpen) {
+        row.classList.remove('open');
+        panel.innerHTML = ''; // 닫을 때 재생 중단
+        if (badge) badge.textContent = '▶ 보기';
+      } else {
+        row.classList.add('open');
+        panel.innerHTML = `
+          <div class="video-box">
+            <iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        `;
+        if (badge) badge.textContent = '▲ 닫기';
+      }
     }
 
   </script>
